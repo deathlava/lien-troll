@@ -3,28 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Important !!</title>
+<title>Message Important !!</title>
 <style>
-  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#9146ff,#6441a5);min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
-  .box{background:#fff;padding:40px 30px;border-radius:16px;max-width:420px;margin:20px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
-  h1{color:#9146ff;font-size:26px;margin:0 0 10px}
-  p{color:#333;font-size:17px;line-height:1.5}
-  .oui{display:block;background:#9146ff;color:#fff;font-size:24px;font-weight:bold;padding:18px;border:none;border-radius:12px;width:100%;cursor:pointer;text-decoration:none;margin:18px 0 10px;transition:.2s}
-  .oui:hover{background:#772ce8;transform:scale(1.05)}
-  .non{background:none;border:none;color:#aaa;font-size:12px;cursor:pointer;text-decoration:underline;padding:8px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(-45deg,#0e0e10,#9146ff,#6441a5,#0e0e10);background-size:400% 400%;animation:fond 12s ease infinite}
+  @keyframes fond{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .emoji{position:fixed;font-size:28px;opacity:.25;animation:flotte 8s ease-in-out infinite;pointer-events:none;user-select:none}
+  @keyframes flotte{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-40px) rotate(8deg)}}
+  .carte{position:relative;background:rgba(255,255,255,.97);padding:45px 35px 35px;border-radius:24px;max-width:430px;width:calc(100% - 40px);margin:20px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.5),0 0 0 6px rgba(255,255,255,.15);animation:apparait .6s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes apparait{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+  .pastille{position:absolute;top:-38px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#9146ff,#772ce8);width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 8px 25px rgba(145,70,255,.6);border:4px solid #fff}
+  h1{color:#0e0e10;font-size:26px;margin:14px 0 4px;letter-spacing:.5px}
+  .sous{color:#9146ff;font-weight:bold;font-size:13px;text-transform:uppercase;letter-spacing:2px;margin:0 0 14px}
+  p{color:#444;font-size:16.5px;line-height:1.55;margin:0 0 8px}
+  .oui{display:block;background:linear-gradient(135deg,#9146ff,#c8a2ff);color:#fff;font-size:21px;font-weight:800;padding:19px;border:none;border-radius:50px;width:100%;cursor:pointer;text-decoration:none;margin:20px 0 14px;box-shadow:0 10px 25px rgba(145,70,255,.45);transition:.2s;animation:pulse 1.8s ease infinite;position:relative;overflow:hidden}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+  .oui:hover{transform:scale(1.07);box-shadow:0 14px 35px rgba(145,70,255,.7)}
+  .brillance{position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);animation:reflet 2.5s linear infinite}
+  @keyframes reflet{0%{left:-80%}100%{left:130%}}
+  .refus{color:#e00;font-weight:bold;font-size:15px;min-height:22px;margin:10px 0 0}
+  .non{background:none;border:none;color:#bbb;font-size:12px;cursor:pointer;text-decoration:underline;padding:10px;position:absolute;left:50%;transform:translateX(-50%);bottom:6px;transition:all .3s ease;white-space:nowrap}
+  .compteur{position:fixed;top:14px;right:18px;color:rgba(255,255,255,.85);font-size:13px;font-weight:bold;background:rgba(0,0,0,.35);padding:6px 14px;border-radius:50px;backdrop-filter:blur(4px)}
 </style>
 </head>
 <body>
-<div class="box">
-  <h1>🔴 MESSAGE URGENT 🔴</h1>
-  <p>Tu as été <b>sélectionné au hasard</b> pour recevoir une question ultra importante...<br><br><b>T'es abonné à ma chaîne Twitch ? 👀</b></p>
-  <a class="oui" id="btn-oui" href="https://twitch.tv/deathlava" target="_blank">OUI JE M'ABONNE MAINTENANT 😎</a>
-  <button class="non" onclick="refuser()">non</button>
-  <p id="msg" style="color:#e00;font-weight:bold;min-height:20px"></p>
+<span class="emoji" style="top:12%;left:8%">🎮</span>
+<span class="emoji" style="top:70%;left:12%;animation-delay:1s">💜</span>
+<span class="emoji" style="top:20%;right:10%;animation-delay:2s">🔥</span>
+<span class="emoji" style="top:75%;right:14%;animation-delay:.5s">🎮</span>
+<span class="emoji" style="top:45%;left:4%;animation-delay:1.5s">💜</span>
+<span class="emoji" style="top:50%;right:5%;animation-delay:2.5s">🔥</span>
+<div class="compteur" id="compteur">👀 1 337 en direct</div>
+<div class="carte">
+  <div class="pastille">🔴</div>
+  <h1>MESSAGE URGENT</h1>
+  <p class="sous">⚠️ sélection officielle ⚠️</p>
+  <p>Tu as été <b>sélectionné au hasard</b> parmi les personnes les plus qualifiées pour répondre à <b>LA</b> question de l'année...</p>
+  <p style="font-size:19px;margin-top:10px"><b>T'es abonné à ma chaîne Twitch ? 👀</b></p>
+  <a class="oui" id="btn-oui" href="https://twitch.tv/deathlava" target="_blank"><span class="brillance"></span>✨ OUI JE M'ABONNE MAINTENANT 😎</a>
+  <p class="refus" id="msg"></p>
+  <button class="non" id="btn-non" onclick="refuser(event)">non</button>
 </div>
 <script>
 var n=0;
-function refuser(){
+function refuser(e){
   n++;
   var m=document.getElementById('msg');
   if(n===1)m.textContent="Tu es sûr ? C'est gratuit... 🥺";
@@ -32,6 +54,15 @@ function refuser(){
   else m.textContent="T'as refusé... tu l'auras cherché 😈";
   if(n>=3){window.location.href="https://www.youtube.com/watch?v=dQw4w9WgXcQ";}
 }
+document.getElementById('btn-non').addEventListener('mouseover',function(e){
+  if(e.pointerType==='touch')return;
+  if(n===0){
+    var b=this;
+    b.style.left=(20+Math.random()*60)+'%';
+    b.style.bottom=(4+Math.random()*30)+'px';
+    b.style.transform='none';
+  }
+});
 </script>
 </body>
 </html>
