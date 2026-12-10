@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Important !!</title>
+<style>
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#9146ff,#6441a5);min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+  .box{background:#fff;padding:40px 30px;border-radius:16px;max-width:420px;margin:20px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+  h1{color:#9146ff;font-size:26px;margin:0 0 10px}
+  p{color:#333;font-size:17px;line-height:1.5}
+  .oui{display:block;background:#9146ff;color:#fff;font-size:24px;font-weight:bold;padding:18px;border:none;border-radius:12px;width:100%;cursor:pointer;text-decoration:none;margin:18px 0 10px;transition:.2s}
+  .oui:hover{background:#772ce8;transform:scale(1.05)}
+  .non{background:none;border:none;color:#aaa;font-size:12px;cursor:pointer;text-decoration:underline;padding:8px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🔴 MESSAGE URGENT 🔴</h1>
+  <p>Tu as été <b>sélectionné au hasard</b> pour recevoir une question ultra importante...<br><br><b>T'es abonné à ma chaîne Twitch ? 👀</b></p>
+  <a class="oui" id="btn-oui" href="https://twitch.tv/deathlava" target="_blank">OUI JE M'ABONNE MAINTENANT 😎</a>
+  <button class="non" onclick="refuser()">non</button>
+  <p id="msg" style="color:#e00;font-weight:bold;min-height:20px"></p>
+</div>
+<script>
+var n=0;
+function refuser(){
+  n++;
+  var m=document.getElementById('msg');
+  if(n===1)m.textContent="Tu es sûr ? C'est gratuit... 🥺";
+  else if(n===2)m.textContent="Dernière chance... ⚠️";
+  else m.textContent="T'as refusé... tu l'auras cherché 😈";
+  if(n>=3){window.location.href="https://www.youtube.com/watch?v=dQw4w9WgXcQ";}
+}
+</script>
+</body>
+</html>
